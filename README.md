@@ -95,6 +95,56 @@
 
 ---
 
+## 🏗️ Architecture
+
+ShareFlow uses a **server-assisted peer-to-peer architecture**. The backend manages rooms and WebRTC signaling, while files are transferred directly between connected browsers using WebRTC DataChannels.
+
+### System Architecture
+
+```mermaid
+flowchart TB
+    subgraph Clients["Client Browsers"]
+        A["Sender Browser"]
+        B["Receiver Browser"]
+    end
+
+    subgraph Backend["ShareFlow Backend - Render"]
+        API["Express REST API"]
+        SOCKET["Socket.IO Server"]
+        ROOM["Room Management"]
+    end
+
+    STUN["Google STUN Server"]
+
+    A -->|"Create Room / HTTP"| API
+    API --> ROOM
+
+    B -->|"Join Room / HTTP"| API
+    API --> ROOM
+
+    A <-->|"Signaling: Offer, Answer, ICE Candidates"| SOCKET
+    B <-->|"Signaling: Offer, Answer, ICE Candidates"| SOCKET
+
+    SOCKET <--> ROOM
+
+    A <-->|"ICE Connectivity Discovery"| STUN
+    B <-->|"ICE Connectivity Discovery"| STUN
+
+    A <-->|"WebRTC DataChannel: File Chunks"| B
+```
+
+### How It Works
+
+1. **Room Creation:** The sender creates a room through the backend and receives a unique room code.
+2. **Room Joining:** The receiver joins using the room code.
+3. **Signaling:** Socket.IO exchanges WebRTC offers, answers, and ICE candidates between the browsers.
+4. **Connection Establishment:** WebRTC uses ICE and STUN to discover a possible direct connection between the browsers.
+5. **File Transfer:** Once connected, files are transferred directly through the WebRTC DataChannel in chunks.
+6. **Transfer Progress:** Both browsers track transfer progress, speed, and completion status.
+
+**Important:** Socket.IO handles signaling, not the actual file transfer. In the direct peer-to-peer transfer workflow, file contents are not routed through the ShareFlow backend.
+
+
 # 🛠 Tech Stack
 
 | Layer | Technology |
@@ -145,6 +195,8 @@ flowchart TD
 
     M[STUN Server] -.-> J
 ```
+
+---
 
 ### How File Transfer Works
 
@@ -440,6 +492,16 @@ GitHub Repository
 
 ---
 
+## ⚠️ Current Limitations
+
+- **No TURN Server:** ShareFlow currently uses a STUN server without TURN relay support. Direct connections may fail on restrictive NATs or firewalls.
+- **In-Memory Room Storage:** Room information is stored in backend memory and may be lost when the server restarts.
+- **Free-Tier Hosting:** The backend is hosted on Render's free tier and may take time to wake up after inactivity.
+- **Memory Usage:** The receiver currently buffers incoming file chunks in memory before creating the downloadable file. Very large files may require significant browser memory.
+- **Network Dependency:** Successful transfers depend on browser compatibility, network conditions, and WebRTC connectivity.
+
+---
+
 # 🔮 Future Enhancements
 
 - QR code generation for sharing rooms.
@@ -462,6 +524,16 @@ GitHub Repository
 
 - GitHub: [tirthrmodi4710](https://github.com/tirthrmodi4710)
 - Project Repository: [ShareFlow](https://github.com/tirthrmodi4710/ShareFlow)
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of this software, subject to the conditions of the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
 
 ---
 
