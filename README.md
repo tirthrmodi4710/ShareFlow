@@ -529,7 +529,7 @@ GitHub Repository
 
 ## 📄 License
 
-Copyright © 2026 Tirth Modi. All Rights Reserved.
+Copyright © 2026 Tirth R. Modi. All Rights Reserved.
 
 This project is available for viewing, downloading, copying, and personal or internal use only.
 
