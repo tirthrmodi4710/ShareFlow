@@ -1494,3 +1494,110 @@
   color: #91a5bb;
   font-size: 12px;
 }
+
+/* =========================================
+   QR CODE GENERATION
+========================================= */
+
+.room-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 22px auto 10px;
+}
+
+.room-qr svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(57, 217, 255, 0.12);
+}
+
+.room-qr small {
+  color: #9db5cc;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =========================================
+   QR CODE SCANNER
+========================================= */
+
+.scan-qr-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 13px 18px;
+  color: #55dcff;
+  background: rgba(48, 157, 209, 0.1);
+  border: 1px solid rgba(57, 217, 255, 0.3);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.scan-qr-button:hover {
+  background: rgba(48, 157, 209, 0.2);
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(57, 217, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.scan-qr-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.qr-scanner-wrapper {
+  width: 100%;
+  max-width: 360px;
+  margin: 22px auto 0;
+  padding: 15px;
+  background: rgba(4, 18, 32, 0.75);
+  border: 1px solid rgba(57, 217, 255, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#shareflow-qr-reader {
+  width: 100%;
+  overflow: hidden;
+  border: none !important;
+}
+
+#shareflow-qr-reader video {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+#shareflow-qr-reader img {
+  max-width: 100%;
+}
+
+.qr-scanner-wrapper .cancel-button {
+  margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+  .room-qr svg {
+    width: 160px;
+    height: 160px;
+  }
+
+  .qr-scanner-wrapper {
+    padding: 10px;
+  }
+}

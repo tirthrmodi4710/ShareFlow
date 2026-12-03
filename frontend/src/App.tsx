@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { createTransferRoom } from "./services/api";
 import { connectSocket, disconnectSocket } from "./services/socket";
 import { Clock } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import { Html5Qrcode } from "html5-qrcode";
 import type { Socket } from "socket.io-client";
 import { startWebRTC } from "./webrtc/webrtcManager";
 import { sendFile, type FileTransferProgress } from "./webrtc/fileTransfer";
@@ -52,6 +54,9 @@ function App() {
   const [connectionStatus, setConnectionStatus] = useState("idle");
   const [connectionMessage, setConnectionMessage] = useState("");
   const [roomExpiresAt, setRoomExpiresAt] = useState<number | null>(null);
+
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [scannerMessage, setScannerMessage] = useState("");
 
   const [isSending, setIsSending] = useState(false);
 
@@ -511,6 +516,75 @@ function App() {
     return cleanup;
   }, [dataChannel]);
 
+  useEffect(() => {
+    if (!isScannerOpen) return;
+
+    const scanner = new Html5Qrcode("shareflow-qr-reader");
+    let isActive = true;
+    let hasScanned = false;
+
+    const stopScanner = async () => {
+      try {
+        if (scanner.isScanning) {
+          await scanner.stop();
+        }
+      } catch (error) {
+        console.error("Error stopping QR scanner:", error);
+      }
+
+      try {
+        scanner.clear();
+      } catch {
+        // Scanner may already have been cleared.
+      }
+    };
+
+    scanner
+      .start(
+        { facingMode: "environment" },
+        {
+          fps: 10,
+          qrbox: { width: 220, height: 220 },
+        },
+        (decodedText) => {
+          if (!isActive || hasScanned) return;
+
+          const code = decodedText.trim().toUpperCase();
+
+          if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) {
+            setScannerMessage(
+              "This QR code is not a valid ShareFlow room code. Try again."
+            );
+            return;
+          }
+
+          hasScanned = true;
+
+          setReceiverCode(code);
+          setScannerMessage("");
+          setIsScannerOpen(false);
+          setConnectionStatus("idle");
+          setConnectionMessage("QR code scanned successfully. Click Join Sharing Room.");
+        },
+        () => {
+          // Ignore normal frame-by-frame QR detection errors.
+        }
+      )
+      .catch((error) => {
+        if (isActive) {
+          console.error("QR scanner error:", error);
+          setScannerMessage(
+            "Unable to access the camera. Please allow camera permission and try again."
+          );
+        }
+      });
+
+    return () => {
+      isActive = false;
+      void stopScanner();
+    };
+  }, [isScannerOpen]);
+
   const formatRemainingTime = (seconds: number): string => {
     if (!Number.isFinite(seconds) || seconds <= 0) {
       return "Calculating...";
@@ -856,8 +930,19 @@ function App() {
 
                   {roomCode && (
                     <div className="room-result">
-                      <p>Share this room code with the receiver</p>
+                      <p>Share this room code or let the receiver scan the QR code</p>
+
                       <h2>{roomCode}</h2>
+
+                      <div className="room-qr">
+                        <QRCodeSVG
+                          value={roomCode}
+                          size={180}
+                          level="M"
+                          includeMargin
+                        />
+                        <small>Scan this QR code to join the room</small>
+                      </div>
 
                       {roomExpiresAt && (
                         <small>
@@ -1021,6 +1106,43 @@ function App() {
                     }
                     placeholder="ENTER CODE"
                   />
+
+                  <button
+                    type="button"
+                    className="scan-qr-button"
+                    onClick={() => {
+                      setScannerMessage("");
+                      setIsScannerOpen(true);
+                    }}
+                    disabled={isScannerOpen}
+                  >
+                    <QrCode size={17} />
+                    Scan QR Code
+                  </button>
+
+                  {isScannerOpen && (
+                    <div className="qr-scanner-wrapper">
+                      <div id="shareflow-qr-reader" />
+
+                      <button
+                        type="button"
+                        className="cancel-button"
+                        onClick={() => {
+                          setIsScannerOpen(false);
+                          setScannerMessage("");
+                        }}
+                      >
+                        <X size={17} />
+                        Close Scanner
+                      </button>
+                    </div>
+                  )}
+
+                  {scannerMessage && (
+                    <p className="connection-message" role="alert">
+                      {scannerMessage}
+                    </p>
+                  )}
 
                   <button
                     className="primary-button"
