@@ -18,25 +18,23 @@
 
 # 📸 Application Preview
 
-<!-- Add application screenshots inside docs/screenshots/ -->
-
 ### Home Page
 
-<!-- ![ShareFlow Home Page](docs/screenshots/home.png) -->
+![ShareFlow Home Page](docs/screenshots/home.png)
 
 ### Send Files
 
-<!-- ![Send Files](docs/screenshots/send-files.png) -->
+![Send Files](docs/screenshots/send-files.png)
 
 ### Receive Files
 
-<!-- ![Receive Files](docs/screenshots/receive-files.png) -->
+![Receive Files](docs/screenshots/receive-files.png)
 
 ### File Transfer Progress
 
 | Sender Side | Receiver Side |
 |-------------|---------------|
-| <!-- ![Sender Progress](docs/screenshots/sender-progress.png) --> | <!-- ![Receiver Progress](docs/screenshots/receiver-progress.png) --> |
+| ![Sender Progress](docs/screenshots/sender-progress.png) | ![Receiver Progress](docs/screenshots/receiver-progress.png) |
 
 
 ---
