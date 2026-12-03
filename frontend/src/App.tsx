@@ -615,11 +615,12 @@ function App() {
 
       {/* Navigation */}
       <header className="navbar">
-        <a href="#home" className="brand">
-          <div className="brand-icon">
-            <ArrowLeftRight size={23} strokeWidth={2.5} />
-          </div>
-          <span>Share<span className="brand-highlight">Flow</span></span>
+        <a href="#home" className="brand" aria-label="ShareFlow Home">
+          <img
+            src="/full-logo-dark-transparent.png"
+            alt="ShareFlow"
+            className="brand-logo"
+          />
         </a>
 
         <nav className={`nav-links ${mobileMenu ? "nav-open" : ""}`}>
@@ -1325,14 +1326,17 @@ function App() {
 
       {/* Footer */}
       <footer className="footer">
-        <a href="#home" className="brand footer-brand">
-          <div className="brand-icon">
-            <ArrowLeftRight size={21} />
-          </div>
-          <span>Share<span className="brand-highlight">Flow</span></span>
+        <a href="#home" className="brand footer-brand" aria-label="ShareFlow Home">
+          <img
+            src="/full-logo-dark-transparent.png"
+            alt="ShareFlow"
+            className="footer-brand-logo"
+          />
         </a>
         <span>© {new Date().getFullYear()} ShareFlow. Built for seamless sharing.</span>
-        <a href="#home" className="back-top">Back to top ↑</a>
+        <a href="#home" className="back-top" aria-label="Back to top">
+          <img src="/primary-icon.png" alt="Back to top" />
+        </a>
       </footer>
     </div>
   );
