@@ -529,11 +529,13 @@ GitHub Repository
 
 ## 📄 License
 
-This project is licensed under the **MIT License**.
+Copyright © 2026 Tirth Modi. All Rights Reserved.
 
-You are free to use, copy, modify, merge, publish, distribute, sublicense, and sell copies of this software, subject to the conditions of the MIT License.
+This project is available for viewing, downloading, copying, and personal or internal use only.
 
-See the [LICENSE](LICENSE) file for details.
+Modification, redistribution, sublicensing, resale, or commercial redistribution without prior written permission is strictly prohibited.
+
+See the [LICENSE](LICENSE) file for complete terms.
 
 ---
 
