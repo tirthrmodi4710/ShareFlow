@@ -69,7 +69,7 @@ const cleanupInterval = setInterval(() => {
 cleanupInterval.unref();
 
 // Start server
-httpServer.listen(PORT, () => {
+httpServer.listen(PORT, "0.0.0.0", () => {
   console.log("------------------------------------");
   console.log("       ShareFlow Backend");
   console.log("------------------------------------");
